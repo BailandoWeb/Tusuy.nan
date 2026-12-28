@@ -31,6 +31,8 @@ collections:
               - { label: "Flyer del evento", name: "flyer", widget: "image", required: false }
               - { label: "Link del botón 'Reservar'", name: "linkReserva", widget: "string", default: "#contacto" }
               - { label: "Texto del botón", name: "textoReserva", widget: "string", default: "Reservar plaza →" }
+              - { label: "Link para comprar entradas (vacío = sin botón)", name: "linkEntradas", widget: "string", required: false, pattern: ['^https?://.+', 'El enlace debe empezar por https://'] }
+              - { label: "Texto del botón de entradas", name: "textoEntradas", widget: "string", default: "Comprar entradas →", required: false }
 
   - name: "testimonios"
     label: "Testimonios"
@@ -42,8 +44,10 @@ collections:
           - label: "Reseñas"
             name: "testimonios"
             widget: "list"
-            summary: "{{fields.nombre}} — {{fields.valoracion}}★"
+            summary: "{{fields.nombre}} — {{fields.valoracion}}★ — publicada: {{fields.publicado}}"
             fields:
+              - { label: "Publicar en la web", name: "publicado", widget: "boolean", default: false, required: false }
+              - { label: "Fecha de envío", name: "fecha", widget: "string", required: false }
               - { label: "Nombre", name: "nombre", widget: "string" }
               - { label: "Actividad (ej. 'Clases presenciales')", name: "actividad", widget: "string", required: false }
               - { label: "Valoración (1-5)", name: "valoracion", widget: "number", min: 1, max: 5, default: 5, value_type: "int" }

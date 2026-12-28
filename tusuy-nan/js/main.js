@@ -307,6 +307,14 @@ async function loadEventos() {
           if (proximo.textoReserva) linkBtn.textContent = proximo.textoReserva;
         }
 
+        const entradasBtn = card.querySelector('[data-evento-entradas]');
+        const linkEntradas = (proximo.linkEntradas || '').trim();
+        if (entradasBtn && /^https?:\/\//i.test(linkEntradas)) {
+          entradasBtn.setAttribute('href', linkEntradas);
+          if (proximo.textoEntradas) entradasBtn.textContent = proximo.textoEntradas;
+          entradasBtn.style.display = '';
+        }
+
         const flyerImg = card.querySelector('[data-evento-flyer-img]');
         if (flyerImg && proximo.flyer) {
           flyerImg.src = proximo.flyer;
@@ -320,6 +328,10 @@ async function loadEventos() {
         card.querySelector('[data-evento-titulo]')?.replaceChildren('Sin eventos programados por ahora');
         card.querySelector('[data-evento-fecha]')?.replaceChildren('—');
         card.querySelector('[data-evento-desc]')?.replaceChildren('Síguenos para enterarte del próximo espectáculo.');
+        card.querySelector('[data-evento-lugar]')?.replaceChildren('—');
+        card.querySelector('[data-evento-plazas]')?.replaceChildren('—');
+        card.querySelector('[data-evento-link]')?.style.setProperty('display', 'none');
+        card.querySelector('.evento-flyer')?.classList.add('flyer-placeholder');
       });
     }
 
@@ -378,7 +390,9 @@ async function loadTestimonios() {
     const res = await fetch('/data/testimonios.json', { cache: 'no-store' });
     if (!res.ok) throw new Error('No se pudo leer testimonios.json');
     const data = await res.json();
-    const lista = Array.isArray(data.testimonios) ? data.testimonios : [];
+    // Las reseñas pendientes (publicado: false) no se muestran
+    const lista = (Array.isArray(data.testimonios) ? data.testimonios : [])
+      .filter(t => t.publicado !== false);
 
     if (!lista.length) {
       grid.closest('#testimonios')?.querySelector('.section-header')?.insertAdjacentHTML(
