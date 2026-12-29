@@ -29,10 +29,15 @@ collections:
               - { label: "Plazas", name: "plazas", widget: "string", default: "Limitadas", required: false }
               - { label: "Descripción", name: "descripcion", widget: "text" }
               - { label: "Flyer del evento", name: "flyer", widget: "image", required: false }
-              - { label: "Link del botón 'Reservar'", name: "linkReserva", widget: "string", default: "#contacto" }
-              - { label: "Texto del botón", name: "textoReserva", widget: "string", default: "Reservar plaza →" }
-              - { label: "Link para comprar entradas (vacío = sin botón)", name: "linkEntradas", widget: "string", required: false, pattern: ['^https?://.+', 'El enlace debe empezar por https://'] }
+              - label: "Link para comprar entradas (opcional)"
+                name: "linkEntradas"
+                widget: "string"
+                required: false
+                hint: "Pega aquí el enlace de la plataforma de venta. Si lo dejas vacío, el botón 'Comprar entradas' no aparece."
+                pattern: ['^https?://.+', "Debe empezar por https://"]
               - { label: "Texto del botón de entradas", name: "textoEntradas", widget: "string", default: "Comprar entradas →", required: false }
+              - { label: "Link del botón 'Reservar'", name: "linkReserva", widget: "string", default: "#contacto", required: false }
+              - { label: "Texto del botón 'Reservar'", name: "textoReserva", widget: "string", default: "Reservar plaza →", required: false }
 
   - name: "testimonios"
     label: "Testimonios"
@@ -44,11 +49,11 @@ collections:
           - label: "Reseñas"
             name: "testimonios"
             widget: "list"
-            summary: "{{fields.nombre}} — {{fields.valoracion}}★ — publicada: {{fields.publicado}}"
+            summary: "{{fields.nombre}} — {{fields.valoracion}}★ — publicada: {{fields.aprobado}}"
             fields:
-              - { label: "Publicar en la web", name: "publicado", widget: "boolean", default: false, required: false }
-              - { label: "Fecha de envío", name: "fecha", widget: "string", required: false }
+              - { label: "Aprobada (se muestra en la web)", name: "aprobado", widget: "boolean", default: true, hint: "Las reseñas nuevas del formulario llegan DESACTIVADAS. Actívala y pulsa Publicar para que aparezca en la web." }
               - { label: "Nombre", name: "nombre", widget: "string" }
               - { label: "Actividad (ej. 'Clases presenciales')", name: "actividad", widget: "string", required: false }
               - { label: "Valoración (1-5)", name: "valoracion", widget: "number", min: 1, max: 5, default: 5, value_type: "int" }
               - { label: "Texto de la reseña", name: "texto", widget: "text" }
+              - { label: "Recibida el (se completa sola)", name: "recibida", widget: "string", required: false }
